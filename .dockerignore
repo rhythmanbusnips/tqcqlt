@@ -1,0 +1,15 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+node_modules
+.next
+.git
+.github
+coverage
+docs/assets
+*.md
+!README.md
+Dockerfile
+.dockerignore
+docker-compose.yml
+Makefile
+.env*
+!.env.example

@@ -1,0 +1,67 @@
+# Dependabot config.
+#
+# Majors are deliberately not automated. `next` 16 and `vitest` 5 both change
+# configuration surfaces this repo depends on (the standalone output and the
+# esbuild JSX transform in vitest.config.ts), so they are migrations, not bumps.
+# Patch and minor updates still arrive weekly and are expected to stay green.
+
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      next:
+        patterns: ["next", "react", "react-dom", "@types/react*"]
+      tooling:
+        patterns:
+          [
+            "eslint*",
+            "@next/eslint-plugin-next",
+            "typescript-eslint",
+            "prettier",
+            "vitest",
+            "@vitest/*",
+            "typescript",
+          ]
+    ignore:
+      # Breaking-surface majors: handled by hand in a dedicated PR.
+      - dependency-name: "next"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vitest"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vitest/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@next/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint-plugin-react-hooks"
+        update-types: ["version-update:semver-major"]
+      # The runtime floor is documented in .nvmrc and package.json engines.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: monthly
+    ignore:
+      # Jumping the base image major means re-testing the standalone build.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]

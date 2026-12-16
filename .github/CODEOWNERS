@@ -1,0 +1,17 @@
+# Review routing.
+#
+# This is a single-maintainer project, so the value here is not assignment —
+# it is the visible list of files where a second pair of eyes matters most.
+
+# Default owner.
+* @ajaybe-ops
+
+# Safety-critical surfaces. A wrong line in any of these can hurt someone.
+/lib/prompt.ts @ajaybe-ops
+/lib/demo.ts @ajaybe-ops
+/docs/SAFETY.md @ajaybe-ops
+/docs/ARCHITECTURE.md @ajaybe-ops
+
+# The key boundary: nothing here may reach the client bundle.
+/lib/config.ts @ajaybe-ops
+/app/api/chat/route.ts @ajaybe-ops

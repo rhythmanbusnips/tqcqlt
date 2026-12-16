@@ -1,0 +1,64 @@
+name: Bug report
+description: Something in the app behaves wrongly. Not for "my dishwasher won't drain".
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This tracker is for the **software**. If you want repair advice for an appliance,
+        run the app instead — an issue is not a case file.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what did you get?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. npm run dev
+        2. Open the app, pick "Novice"
+        3. Attach a photo and send
+        4. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Model mode
+      options:
+        - Demo mode (no API key)
+        - Live mode (key configured)
+        - Both
+    validations:
+      required: true
+
+  - type: input
+    id: provider
+    attributes:
+      label: Provider and model
+      description: e.g. Vercel AI Gateway + anthropic/claude-sonnet-4.5
+      placeholder: only if not demo mode
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console or server output
+      description: Paste text, not screenshots of text. Remove any API keys.
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed every API key and personal detail from the logs above
+          required: true
+        - label: I checked that this is not the model simply answering badly
+          required: true

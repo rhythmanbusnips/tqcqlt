@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Repair advice for a broken appliance
+    url: https://github.com/ajaybe-ops/unbin#readme
+    about: Run the app. Issues are for the software, not for your washing machine.
+  - name: Security vulnerability
+    url: https://github.com/ajaybe-ops/unbin/security/advisories/new
+    about: Report privately, never in a public issue.

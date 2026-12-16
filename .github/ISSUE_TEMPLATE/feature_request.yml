@@ -1,0 +1,49 @@
+name: Feature request
+description: Suggest a capability, a device class or a safety improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What can't a user do today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like instead
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Diagnostic prompt / agent behaviour
+        - Safety gate
+        - Demo mode device coverage
+        - UI / accessibility
+        - Streaming / API
+        - Docs
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety impact
+      description: Could this change let a user touch something live, hot, pressurised or gassed? Say so plainly.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Scope check
+      options:
+        - label: This does not ask the app to provide instructions that bypass a safety interlock
+          required: true

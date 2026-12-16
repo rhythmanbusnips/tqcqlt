@@ -1,0 +1,28 @@
+# Release note grouping for `gh release create --generate-notes`.
+#
+# Safety changes are listed first on purpose: they are the part of a release a
+# user should read before updating.
+
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+  categories:
+    - title: Safety
+      labels:
+        - safety
+    - title: Features
+      labels:
+        - enhancement
+    - title: Fixes
+      labels:
+        - bug
+    - title: Documentation
+      labels:
+        - documentation
+    - title: Dependencies
+      labels:
+        - dependencies
+    - title: Other changes
+      labels:
+        - "*"
